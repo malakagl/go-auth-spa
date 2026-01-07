@@ -1,0 +1,40 @@
+# Auth Server Project
+
+A complete authentication system with a Go backend and React frontend.
+
+## Project Structure
+
+- `backend/`: Go API server with SQLite and JWT auth
+- `frontend/`: React + TypeScript Single Page Application
+
+## Quick Start with Docker
+
+The easiest way to run the entire stack is using Docker Compose.
+
+### Prerequisites
+
+- Docker and Docker Compose installed
+
+### Running the App
+
+1. Start the services:
+   ```bash
+   docker compose up --build
+   ```
+
+2. Access the application:
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8080
+
+3. Stop the services:
+   ```bash
+   docker-compose down
+   ```
+
+## Development
+
+### Backend
+See [backend/README.md](backend/README.md) for detailed backend documentation.
+
+### Frontend
+See [frontend/README.md](frontend/README.md) for detailed frontend documentation.
