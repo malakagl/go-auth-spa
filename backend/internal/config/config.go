@@ -5,19 +5,22 @@ import (
 	"encoding/base64"
 	"log"
 	"os"
+	"strings"
 )
 
 type Config struct {
-	DBPath    string
-	JWTSecret string
-	Port      string
+	DBPath         string
+	JWTSecret      string
+	Port           string
+	AllowedOrigins []string
 }
 
 func Load() *Config {
 	cfg := &Config{
-		DBPath:    getEnv("DB_PATH", "./auth.db"),
-		JWTSecret: getEnv("JWT_SECRET", generateRandomSecret()),
-		Port:      getEnv("PORT", "8080"),
+		DBPath:         getEnv("DB_PATH", "./auth.db"),
+		JWTSecret:      getEnv("JWT_SECRET", generateRandomSecret()),
+		Port:           getEnv("PORT", "8080"),
+		AllowedOrigins: getEnvSlice("ALLOWED_ORIGINS", []string{"*"}),
 	}
 
 	if cfg.JWTSecret == "" {
@@ -30,6 +33,13 @@ func Load() *Config {
 func getEnv(key, fallback string) string {
 	if value := os.Getenv(key); value != "" {
 		return value
+	}
+	return fallback
+}
+
+func getEnvSlice(key string, fallback []string) []string {
+	if value := os.Getenv(key); value != "" {
+		return strings.Split(value, ",")
 	}
 	return fallback
 }

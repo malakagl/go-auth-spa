@@ -11,6 +11,7 @@ A minimal authentication server with clean architecture, JWT-based authenticatio
 - SQLite database
 - Clean separation of concerns
 - Comprehensive error handling
+- CORS support for frontend integration
 
 ## Project Structure
 
@@ -72,6 +73,7 @@ Set environment variables (optional):
 export DB_PATH=./auth.db          # SQLite database path
 export JWT_SECRET=your-secret-key # JWT signing key
 export PORT=8080                   # Server port
+export ALLOWED_ORIGINS=*           # CORS allowed origins (comma separated)
 ```
 
 ## API Endpoints
@@ -135,6 +137,16 @@ Response: 200 OK
 }
 ```
 
+### Health Check
+```bash
+GET /health
+
+Response: 200 OK
+{
+  "status": "healthy"
+}
+```
+
 ## Testing
 
 Run unit tests:
@@ -149,11 +161,12 @@ go test -cover ./...
 
 ## Security Features
 
-- **Password Hashing**: bcrypt with cost factor 12
+- **Password Hashing**: bcrypt with cost factor 12 (default)
 - **JWT Tokens**: 24-hour expiration
 - **Input Validation**: Email format and password requirements
 - **SQL Injection Prevention**: Parameterized queries
 - **Error Handling**: No sensitive data in error messages
+- **CORS**: Configurable allowed origins
 
 ## Trade-offs & Design Decisions
 

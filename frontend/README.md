@@ -54,7 +54,7 @@ A production-ready React TypeScript authentication application with clean archit
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling (utility classes)
 - **Lucide React** - Icons
-- **Vite** - Build tool (recommended) or Create React App
+- **Vite** - Build tool
 
 ---
 
@@ -67,29 +67,15 @@ A production-ready React TypeScript authentication application with clean archit
 
 ### Step-by-Step Installation
 
-#### Using Vite (Recommended)
+#### Using Vite
 
 ```bash
-# 1. Create new project
-npm create vite@latest auth-spa -- --template react-ts
-cd auth-spa
-
-# 2. Install dependencies
+# 1. Install dependencies
 npm install
 
-# 3. Install required packages
-npm install lucide-react
-
-# 4. Install Tailwind CSS
-npm install -D tailwindcss postcss autoprefixer
-npx tailwindcss init -p
-
-# 5. Configure Tailwind (see configuration section below)
-
-# 6. Replace src/App.tsx with the provided code
-
-# 7. Start development server
+# 2. Start development server
 npm run dev
+```
 
 ### Tailwind Configuration
 
@@ -108,11 +94,15 @@ export default {
 }
 ```
 
-**src/index.css** (or src/App.css)
+**src/index.css**
 ```css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
 ```
 
 ### Environment Configuration
@@ -121,22 +111,13 @@ Create a `.env` file (optional - for custom API URL):
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
-# or for CRA:
-REACT_APP_API_BASE_URL=http://localhost:8080
-```
-
-Then update the API client:
-```typescript
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
-// or for CRA:
-const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
 ```
 
 ---
 
 ## Folder Structure
 
-### Recommended Production Structure
+### Current Structure
 
 ```
 auth-spa/
@@ -159,30 +140,20 @@ auth-spa/
 │   ├── hooks/
 │   │   └── useAuth.ts             # Auth context hook
 │   ├── types/
-│   │   ├── api.types.ts           # API response types
 │   │   └── auth.types.ts          # Auth-related types
 │   ├── utils/
 │   │   └── validation.ts          # Form validation logic
 │   ├── App.tsx                     # Main app component
-│   ├── index.tsx                   # Entry point
+│   ├── main.tsx                    # Entry point
 │   └── index.css                   # Global styles with Tailwind
 ├── .env                            # Environment variables
 ├── .gitignore
 ├── package.json
 ├── tsconfig.json
 ├── tailwind.config.js
+├── postcss.config.cjs
 └── README.md
 ```
-
-### Current Single-File Structure
-
-For simplicity, the provided code is in a single `App.tsx` file. To refactor into the production structure:
-
-1. **Extract types** → `src/types/`
-2. **Extract API client** → `src/api/client.ts`
-3. **Extract AuthContext** → `src/contexts/AuthContext.tsx`
-4. **Extract components** → `src/components/`
-5. **Extract validation** → `src/utils/validation.ts`
 
 ---
 
@@ -411,6 +382,7 @@ const Input: React.FC<{
 const Button: React.FC<{
   children: ReactNode;
   onClick?: () => void;
+  type?: 'button' | 'submit';
   variant?: 'primary' | 'secondary';
   disabled?: boolean;
   fullWidth?: boolean;
@@ -545,7 +517,7 @@ if (!response.ok) {
   const error = await response.json();
   throw {
     message: error.error || 'Request failed',
-    status: response.status
+    status: response.status,
   };
 }
 ```
@@ -779,7 +751,7 @@ throw {
 #### 1. New API Endpoint
 
 ```typescript
-// 1. Add type in types/api.types.ts
+// 1. Add type in types/auth.types.ts
 interface UpdateProfileRequest {
   name: string;
 }

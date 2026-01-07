@@ -47,7 +47,7 @@ func main() {
 	addr := "0.0.0.0:" + cfg.Port
 	log.Printf("Server starting on %s", addr)
 
-	if err := http.ListenAndServe(addr, mux); err != nil {
+	if err := http.ListenAndServe(addr, enableCORS(mux, cfg.AllowedOrigins)); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
 	}
 }
@@ -60,4 +60,39 @@ func allowMethod(method string, next http.HandlerFunc) http.HandlerFunc {
 		}
 		next(w, r)
 	}
+}
+
+func enableCORS(next http.Handler, allowedOrigins []string) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origin := r.Header.Get("Origin")
+		allowed := false
+
+		// Check if the origin is allowed
+		for _, o := range allowedOrigins {
+			if o == "*" {
+				allowed = true
+				w.Header().Set("Access-Control-Allow-Origin", "*")
+				break
+			}
+			if o == origin {
+				allowed = true
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				break
+			}
+		}
+
+		// If origin is not allowed and it's not a wildcard, we don't set the header
+		// which effectively blocks the request in the browser
+		if allowed {
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+		}
+
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+
+		next.ServeHTTP(w, r)
+	})
 }
