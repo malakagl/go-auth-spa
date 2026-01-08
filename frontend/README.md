@@ -746,6 +746,63 @@ throw {
 
 ## Development Guidelines
 
+### Linting & Formatting
+
+We use **ESLint** (TypeScript + React) and **Prettier** for consistent style and quality. The repository includes the following config files:
+
+- `.eslintrc.cjs` — ESLint configuration (includes `ignorePatterns` for build/artifact folders)
+- `.prettierrc` — Prettier configuration
+- `.eslintignore` — legacy ignore file (ESLint recommends `ignorePatterns` in config; the project uses both for compatibility)
+
+Available npm scripts:
+
+- `npm run lint` — run ESLint on `src/**/*.{ts,tsx,js,jsx}`
+- `npm run lint:fix` — run ESLint with `--fix` to auto-fix fixable issues
+- `npm run format` — run Prettier to rewrite files with the configured style
+- `npm run lint:docker` — run lint inside Docker (uses `node:18-alpine` and runs `npm ci` before linting)
+- `npm run lint:docker:fix` — same as above but runs `npm run lint:fix` inside Docker
+
+How to run locally:
+
+```bash
+# install deps
+npm install
+
+# run lint
+npm run lint
+
+# auto-fix fixable problems
+npm run lint:fix
+
+# format files
+npm run format
+```
+
+Run lint inside Docker (no local Node required):
+
+```bash
+npm run lint:docker
+npm run lint:docker:fix
+```
+
+CI recommendation (GitHub Actions example):
+
+```yaml
+# .github/workflows/lint.yml
+name: Lint
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format -- --check
+
 ### Adding New Features
 
 #### 1. New API Endpoint

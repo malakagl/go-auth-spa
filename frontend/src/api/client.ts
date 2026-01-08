@@ -3,10 +3,7 @@ import { AuthResponse, User, ErrorResponse, ApiError } from '../types/auth.types
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string) || 'http://localhost:8080';
 
 export class ApiClient {
-  private async request<T>(
-    endpoint: string,
-    options: RequestInit = {}
-  ): Promise<T> {
+  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const token = localStorage.getItem('token');
 
     const config: RequestInit = {

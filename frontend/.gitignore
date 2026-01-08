@@ -1,4 +1,33 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
+build/
+.vite/
+
+# Local env files
 .env
+.env.local
+
+# Coverage and cache
+coverage/
+.nyc_output/
+.cache/
+
+# ESLint cache
+.eslintcache
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor files
 .DS_Store
+.vscode/
+.idea/
+
+# Misc
+*.tgz

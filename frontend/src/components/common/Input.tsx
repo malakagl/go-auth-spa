@@ -9,9 +9,7 @@ const Input: React.FC<{
   onBlur?: () => void;
 }> = ({ label, type, value, onChange, error, onBlur }) => (
   <div className="mb-4">
-    <label className="block text-sm font-medium text-gray-700 mb-1">
-      {label}
-    </label>
+    <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
     <input
       type={type}
       value={value}
@@ -21,11 +19,7 @@ const Input: React.FC<{
         error ? 'border-red-500' : 'border-gray-300'
       }`}
     />
-    {error && (
-      <p className="mt-1 text-sm text-red-600">
-        {error}
-      </p>
-    )}
+    {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
   </div>
 );
 

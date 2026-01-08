@@ -28,7 +28,7 @@ The easiest way to run the entire stack is using Docker Compose.
 
 3. Stop the services:
    ```bash
-   docker-compose down
+   docker compose down
    ```
 
 ## Development
@@ -38,3 +38,9 @@ See [backend/README.md](backend/README.md) for detailed backend documentation.
 
 ### Frontend
 See [frontend/README.md](frontend/README.md) for detailed frontend documentation.
+
+## CI/CD
+
+GitHub Actions are configured in `.github/workflows` at the root:
+- **Backend CI**: Runs Go build and tests on changes to `backend/`.
+- **Frontend CI**: Runs Node build on changes to `frontend/`.

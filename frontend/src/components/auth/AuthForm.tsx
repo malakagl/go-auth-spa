@@ -26,7 +26,7 @@ const AuthForm: React.FC<{
     : "Don't have an account? Sign up";
 
   const handleBlur = (field: string) => {
-    setTouched(prev => ({ ...prev, [field]: true }));
+    setTouched((prev) => ({ ...prev, [field]: true }));
 
     const validation = validateAuthForm(email, password, isSignUp);
     setErrors(validation.errors);
@@ -88,11 +88,7 @@ const AuthForm: React.FC<{
             error={touched.password ? errors.password : undefined}
           />
 
-          <Button
-            onClick={handleSubmit}
-            fullWidth
-            disabled={isSubmitting}
-          >
+          <Button onClick={handleSubmit} fullWidth disabled={isSubmitting}>
             {isSubmitting ? 'Please wait...' : submitText}
           </Button>
         </div>

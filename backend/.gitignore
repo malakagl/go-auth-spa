@@ -1,1 +1,32 @@
+# Binaries
+/bin
+/dist
+
+# Database
 auth.db
+*.db
+*.sqlite
+
+# OS specific
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Go
+vendor/
+go.work
+go.work.sum
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Environment variables
+.env

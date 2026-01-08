@@ -12,6 +12,9 @@ A minimal authentication server with clean architecture, JWT-based authenticatio
 - Clean separation of concerns
 - Comprehensive error handling
 - CORS support for frontend integration
+- OpenAPI 3.0 Specification
+- Makefile for build automation
+- Linter integration (golangci-lint)
 
 ## Project Structure
 
@@ -34,6 +37,9 @@ A minimal authentication server with clean architecture, JWT-based authenticatio
 │       └── database.go       # Database setup
 ├── go.mod
 ├── go.sum
+├── Makefile                  # Build and utility commands
+├── openapi.yaml              # API Specification
+├── .golangci.yml             # Linter configuration
 └── README.md
 ```
 
@@ -49,21 +55,38 @@ A minimal authentication server with clean architecture, JWT-based authenticatio
 ### Prerequisites
 
 - Go 1.25 or higher
+- Make (optional, for using Makefile commands)
+- golangci-lint (optional, installed automatically via Make)
 
 ### Installation
 
 1. Clone the repository
 2. Install dependencies:
 ```bash
-go mod download
+make deps
 ```
 
 3. Run the server:
 ```bash
-go run cmd/server/main.go
+make run
 ```
 
 The server will start on `http://0.0.0.0:8080`
+
+## Development Commands
+
+This project uses a `Makefile` to simplify common development tasks.
+
+| Command | Description |
+|---------|-------------|
+| `make build` | Build the binary to `bin/auth-server` (with race detection) |
+| `make run` | Run the application (with race detection) |
+| `make test` | Run unit tests (with race detection) |
+| `make coverage` | Run tests and generate coverage report (`coverage.html`) |
+| `make lint` | Run `golangci-lint` to check code quality |
+| `make lint-fix` | Run linter and automatically fix issues |
+| `make clean` | Remove build artifacts |
+| `make help` | Show all available commands |
 
 ## Configuration
 
@@ -77,6 +100,8 @@ export ALLOWED_ORIGINS=*           # CORS allowed origins (comma separated)
 ```
 
 ## API Endpoints
+
+See `openapi.yaml` for the full API specification.
 
 ### Sign Up
 ```bash
@@ -147,18 +172,6 @@ Response: 200 OK
 }
 ```
 
-## Testing
-
-Run unit tests:
-```bash
-go test ./...
-```
-
-Run with coverage:
-```bash
-go test -cover ./...
-```
-
 ## Security Features
 
 - **Password Hashing**: bcrypt with cost factor 12 (default)
@@ -167,6 +180,7 @@ go test -cover ./...
 - **SQL Injection Prevention**: Parameterized queries
 - **Error Handling**: No sensitive data in error messages
 - **CORS**: Configurable allowed origins
+- **Race Detection**: Enabled by default in development builds
 
 ## Trade-offs & Design Decisions
 
@@ -175,6 +189,7 @@ go test -cover ./...
 - SQLite for easy local development
 - Password validation (min 8 characters)
 - Clean architecture with separated concerns
+- Static analysis via `golangci-lint`
 
 ### What's Not Included (For Production)
 - HTTPS/TLS (use reverse proxy)

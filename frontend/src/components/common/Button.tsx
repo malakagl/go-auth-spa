@@ -15,11 +15,13 @@ const Button: React.FC<{
   disabled = false,
   fullWidth = false,
 }) => {
-  const baseClasses = "px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
-  const variantClasses = variant === 'primary'
-    ? "bg-blue-600 text-white hover:bg-blue-700"
-    : "bg-gray-200 text-gray-800 hover:bg-gray-300";
-  const widthClass = fullWidth ? "w-full" : "";
+  const baseClasses =
+    'px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed';
+  const variantClasses =
+    variant === 'primary'
+      ? 'bg-blue-600 text-white hover:bg-blue-700'
+      : 'bg-gray-200 text-gray-800 hover:bg-gray-300';
+  const widthClass = fullWidth ? 'w-full' : '';
 
   return (
     <button

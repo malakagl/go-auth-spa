@@ -11,7 +11,7 @@ const ProfilePage: React.FC = () => {
     setIsSigningOut(true);
     try {
       await signOut();
-    } catch (error) {
+    } catch {
       setIsSigningOut(false);
     }
   };
@@ -21,11 +21,7 @@ const ProfilePage: React.FC = () => {
       <nav className="bg-white shadow-sm">
         <div className="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
           <h1 className="text-xl font-bold text-gray-900">My Profile</h1>
-          <Button
-            onClick={handleSignOut}
-            variant="secondary"
-            disabled={isSigningOut}
-          >
+          <Button onClick={handleSignOut} variant="secondary" disabled={isSigningOut}>
             <LogOut size={16} className="inline mr-2" />
             Sign Out
           </Button>
@@ -58,7 +54,9 @@ const ProfilePage: React.FC = () => {
               <div>
                 <dt className="text-sm font-medium text-gray-500">Status</dt>
                 <dd className="mt-1">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</span>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    Active
+                  </span>
                 </dd>
               </div>
             </dl>
