@@ -8,23 +8,28 @@ import (
 
 	"auth-server/internal/user"
 
-	"github.com/golang-jwt/jwt/v5"
+	jwt "github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 )
 
 var (
+	// ErrInvalidCredentials is returned when login fails due to incorrect email or password.
 	ErrInvalidCredentials = errors.New("invalid credentials")
-	ErrInvalidEmail       = errors.New("invalid email format")
-	ErrWeakPassword       = errors.New("password must be at least 8 characters")
+	// ErrInvalidEmail is returned when the email format is invalid.
+	ErrInvalidEmail = errors.New("invalid email format")
+	// ErrWeakPassword is returned when the password does not meet security requirements.
+	ErrWeakPassword = errors.New("password must be at least 8 characters")
 )
 
 var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
 
+// Service handles authentication logic.
 type Service struct {
 	userRepo  *user.Repository
 	jwtSecret []byte
 }
 
+// NewService creates a new instance of Service.
 func NewService(userRepo *user.Repository, jwtSecret string) *Service {
 	return &Service{
 		userRepo:  userRepo,
@@ -32,27 +37,32 @@ func NewService(userRepo *user.Repository, jwtSecret string) *Service {
 	}
 }
 
+// SignUpRequest contains the data required for user registration.
 type SignUpRequest struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
 }
 
+// SignInRequest contains the data required for user login.
 type SignInRequest struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
 }
 
+// AuthResponse contains the authentication response data.
 type AuthResponse struct {
 	ID    int    `json:"id"`
 	Email string `json:"email"`
 	Token string `json:"token"`
 }
 
+// UserResponse contains the user profile data.
 type UserResponse struct {
 	ID    int    `json:"id"`
 	Email string `json:"email"`
 }
 
+// SignUp registers a new user.
 func (s *Service) SignUp(req SignUpRequest) (*AuthResponse, error) {
 	// Validate input
 	if err := s.validateEmail(req.Email); err != nil {
@@ -90,6 +100,7 @@ func (s *Service) SignUp(req SignUpRequest) (*AuthResponse, error) {
 	}, nil
 }
 
+// SignIn authenticates a user.
 func (s *Service) SignIn(req SignInRequest) (*AuthResponse, error) {
 	// Get user by email
 	u, err := s.userRepo.GetByEmail(req.Email)
@@ -101,7 +112,7 @@ func (s *Service) SignIn(req SignInRequest) (*AuthResponse, error) {
 	}
 
 	// Compare password
-	if err := bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(req.Password)); err != nil {
+	if err = bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(req.Password)); err != nil {
 		return nil, ErrInvalidCredentials
 	}
 
@@ -118,6 +129,7 @@ func (s *Service) SignIn(req SignInRequest) (*AuthResponse, error) {
 	}, nil
 }
 
+// GetUserByID retrieves a user by their ID.
 func (s *Service) GetUserByID(id int) (*UserResponse, error) {
 	u, err := s.userRepo.GetByID(id)
 	if err != nil {
@@ -130,6 +142,7 @@ func (s *Service) GetUserByID(id int) (*UserResponse, error) {
 	}, nil
 }
 
+// ValidateToken validates the JWT token and returns the user ID.
 func (s *Service) ValidateToken(tokenString string) (int, error) {
 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
 		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {

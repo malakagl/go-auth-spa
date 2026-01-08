@@ -10,6 +10,7 @@ type contextKey string
 
 const userIDKey contextKey = "userID"
 
+// RequireAuth is a middleware that ensures the request is authenticated.
 func RequireAuth(service *Service, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		authHeader := r.Header.Get("Authorization")

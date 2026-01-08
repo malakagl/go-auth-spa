@@ -8,6 +8,7 @@ import (
 	"strings"
 )
 
+// Config holds the application configuration.
 type Config struct {
 	DBPath         string
 	JWTSecret      string
@@ -15,6 +16,7 @@ type Config struct {
 	AllowedOrigins []string
 }
 
+// Load reads configuration from environment variables or sets defaults.
 func Load() *Config {
 	cfg := &Config{
 		DBPath:         getEnv("DB_PATH", "./auth.db"),

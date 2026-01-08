@@ -7,18 +7,23 @@ import (
 )
 
 var (
-	ErrUserNotFound      = errors.New("user not found")
+	// ErrUserNotFound is returned when a user cannot be found in the database.
+	ErrUserNotFound = errors.New("user not found")
+	// ErrUserAlreadyExists is returned when attempting to create a user with an email that already exists.
 	ErrUserAlreadyExists = errors.New("user already exists")
 )
 
+// Repository handles database operations for users.
 type Repository struct {
 	db *sql.DB
 }
 
+// NewRepository creates a new instance of Repository.
 func NewRepository(db *sql.DB) *Repository {
 	return &Repository{db: db}
 }
 
+// Create inserts a new user into the database.
 func (r *Repository) Create(dto CreateUserDTO) (*User, error) {
 	query := `INSERT INTO users (email, password_hash) VALUES (?, ?)`
 
@@ -38,6 +43,7 @@ func (r *Repository) Create(dto CreateUserDTO) (*User, error) {
 	return r.GetByID(int(id))
 }
 
+// GetByEmail retrieves a user by their email address.
 func (r *Repository) GetByEmail(email string) (*User, error) {
 	query := `SELECT id, email, password_hash, created_at FROM users WHERE email = ?`
 
@@ -59,6 +65,7 @@ func (r *Repository) GetByEmail(email string) (*User, error) {
 	return user, nil
 }
 
+// GetByID retrieves a user by their ID.
 func (r *Repository) GetByID(id int) (*User, error) {
 	query := `SELECT id, email, password_hash, created_at FROM users WHERE id = ?`
 

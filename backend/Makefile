@@ -35,16 +35,12 @@ coverage:
 ## lint: Run golangci-lint
 lint:
 	@echo "Running linter..."
-	@if ! [ -x "$$(command -v golangci-lint)" ]; then \
-		echo "golangci-lint is not installed. Installing..."; \
-		curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $$(go env GOPATH)/bin $(GOLANGCI_LINT_VERSION); \
-	fi
-	golangci-lint run
+	docker run --rm -v $$(pwd):/app -w /app golangci/golangci-lint:$(GOLANGCI_LINT_VERSION) golangci-lint run -v
 
 ## lint-fix: Run golangci-lint with auto-fix
 lint-fix:
 	@echo "Running linter with auto-fix..."
-	golangci-lint run --fix
+	docker run --rm -v $$(pwd):/app -w /app golangci/golangci-lint:$(GOLANGCI_LINT_VERSION) golangci-lint run --fix
 
 ## run: Run the application with race detector
 run:

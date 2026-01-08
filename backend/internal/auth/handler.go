@@ -9,18 +9,22 @@ import (
 	"auth-server/internal/user"
 )
 
+// Handler manages authentication HTTP requests.
 type Handler struct {
 	service *Service
 }
 
+// NewHandler creates a new instance of Handler.
 func NewHandler(service *Service) *Handler {
 	return &Handler{service: service}
 }
 
+// ErrorResponse represents a JSON error response.
 type ErrorResponse struct {
 	Error string `json:"error"`
 }
 
+// SignUp handles user registration.
 func (h *Handler) SignUp(w http.ResponseWriter, r *http.Request) {
 	var req SignUpRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -47,6 +51,7 @@ func (h *Handler) SignUp(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, http.StatusCreated, resp)
 }
 
+// SignIn handles user login.
 func (h *Handler) SignIn(w http.ResponseWriter, r *http.Request) {
 	var req SignInRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -69,6 +74,7 @@ func (h *Handler) SignIn(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, http.StatusOK, resp)
 }
 
+// Me returns the currently authenticated user's information.
 func (h *Handler) Me(w http.ResponseWriter, r *http.Request) {
 	userID := r.Context().Value(userIDKey).(int)
 
@@ -86,6 +92,7 @@ func (h *Handler) Me(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, http.StatusOK, resp)
 }
 
+// SignOut handles user logout.
 func (h *Handler) SignOut(w http.ResponseWriter, r *http.Request) {
 	// In a stateless JWT implementation, signout is handled client-side
 	// by removing the token. This endpoint exists for API completeness.
@@ -97,7 +104,9 @@ func (h *Handler) SignOut(w http.ResponseWriter, r *http.Request) {
 func respondJSON(w http.ResponseWriter, status int, data interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(data)
+	if err := json.NewEncoder(w).Encode(data); err != nil {
+		log.Printf("failed to encode response: %v", err)
+	}
 }
 
 func respondError(w http.ResponseWriter, status int, message string) {
