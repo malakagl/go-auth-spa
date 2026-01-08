@@ -54,7 +54,7 @@ A minimal authentication server with clean architecture, JWT-based authenticatio
 
 ### Prerequisites
 
-- Go 1.21 or higher
+- Go 1.24 or higher
 - Make (optional, for using Makefile commands)
 - golangci-lint (optional, installed automatically via Make)
 
