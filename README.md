@@ -44,3 +44,14 @@ See [frontend/README.md](frontend/README.md) for detailed frontend documentation
 GitHub Actions are configured in `.github/workflows` at the root:
 - **Backend CI**: Runs Go build and tests on changes to `backend/`.
 - **Frontend CI**: Runs Node build on changes to `frontend/`.
+
+### Running CI Locally
+
+You can run the CI pipelines locally using act.
+
+1. Install `act`: `brew install act`
+2. Run the backend CI:
+   ```bash
+   act -j lint --container-architecture linux/amd64
+   act -j build --container-architecture linux/amd64
+   ```

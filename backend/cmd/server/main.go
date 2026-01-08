@@ -1,24 +1,37 @@
 package main
 
 import (
+	"errors"
+	"log"
+	"net/http"
+	"time"
+
 	"auth-server/internal/auth"
 	"auth-server/internal/config"
 	"auth-server/internal/database"
 	"auth-server/internal/user"
-	"log"
-	"net/http"
 )
 
 func main() {
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() error {
 	// Load configuration
 	cfg := config.Load()
 
 	// Initialize database
 	db, err := database.New(cfg.DBPath)
 	if err != nil {
-		log.Fatalf("Failed to connect to database: %v", err)
+		return err
 	}
-	defer db.Close()
+	defer func() {
+		if err := db.Close(); err != nil {
+			log.Printf("Failed to close database: %v", err)
+		}
+	}()
 
 	// Initialize repositories
 	userRepo := user.NewRepository(db)
@@ -40,16 +53,26 @@ func main() {
 	// Add health check
 	mux.HandleFunc("/health", allowMethod(http.MethodGet, func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"status":"healthy"}`))
+		if _, err := w.Write([]byte(`{"status":"healthy"}`)); err != nil {
+			log.Printf("failed to write health check response: %v", err)
+		}
 	}))
 
 	// Start server
 	addr := "0.0.0.0:" + cfg.Port
 	log.Printf("Server starting on %s", addr)
 
-	if err := http.ListenAndServe(addr, enableCORS(mux, cfg.AllowedOrigins)); err != nil {
-		log.Fatalf("Server failed to start: %v", err)
+	server := &http.Server{
+		Addr:              addr,
+		Handler:           enableCORS(mux, cfg.AllowedOrigins),
+		ReadHeaderTimeout: 3 * time.Second,
 	}
+
+	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+
+	return nil
 }
 
 func allowMethod(method string, next http.HandlerFunc) http.HandlerFunc {

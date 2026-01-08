@@ -32,7 +32,11 @@ func setupTestDB(t *testing.T) *sql.DB {
 
 func TestSignUp(t *testing.T) {
 	db := setupTestDB(t)
-	defer db.Close()
+	defer func() {
+		if err := db.Close(); err != nil {
+			t.Errorf("failed to close db: %v", err)
+		}
+	}()
 
 	repo := user.NewRepository(db)
 	service := NewService(repo, "test-secret")
@@ -98,7 +102,11 @@ func TestSignUp(t *testing.T) {
 
 func TestSignIn(t *testing.T) {
 	db := setupTestDB(t)
-	defer db.Close()
+	defer func() {
+		if err := db.Close(); err != nil {
+			t.Errorf("failed to close db: %v", err)
+		}
+	}()
 
 	repo := user.NewRepository(db)
 	service := NewService(repo, "test-secret")
@@ -165,7 +173,11 @@ func TestSignIn(t *testing.T) {
 
 func TestValidateToken(t *testing.T) {
 	db := setupTestDB(t)
-	defer db.Close()
+	defer func() {
+		if err := db.Close(); err != nil {
+			t.Errorf("failed to close db: %v", err)
+		}
+	}()
 
 	repo := user.NewRepository(db)
 	service := NewService(repo, "test-secret")
